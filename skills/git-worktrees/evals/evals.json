@@ -1,0 +1,57 @@
+{
+  "skill_name": "git-worktrees",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I need to start working on epic CTO-500 which is part of initiative BZF-3200. Can you set up a worktree for me?",
+      "expected_output": "Creates a git worktree at .worktrees/CTO-500(BZF-3200)/ on branch CTO-500(BZF-3200) based off origin/master. Shows confirmation with path, branch, and base.",
+      "files": [],
+      "expectations": [
+        "The worktree is created at .worktrees/CTO-500(BZF-3200)/",
+        "The branch name follows the {EPIC-ID}({INITIATIVE-ID}) format: CTO-500(BZF-3200)",
+        "The base branch used is origin/master",
+        "A confirmation message shows the path, branch, and base",
+        "git fetch origin is run before creating the worktree"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "I need a worktree for CTO-501 under BZF-3200. This is in our platform monorepo which has .env files and Go services that need go mod download. Make sure the worktree is ready to develop in.",
+      "expected_output": "Creates the worktree AND copies over .env files from the main worktree, runs dependency installs, and ensures the environment is development-ready.",
+      "files": [],
+      "expectations": [
+        "The worktree is created at .worktrees/CTO-501(BZF-3200)/",
+        "Checks for .env files in the main worktree and copies them to the new worktree",
+        "Checks for other gitignored config files that need to be present (.env.local, .env.development, etc.)",
+        "Runs or suggests running dependency installation (go mod download, npm install, etc.)",
+        "Warns the user about any untracked/gitignored files that may need manual copying"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Show me all my worktrees and what state they're in",
+      "expected_output": "Lists all worktrees in .worktrees/ with branch name, last commit, and dirty/clean status. Also shows the main worktree.",
+      "files": [],
+      "expectations": [
+        "All worktrees in .worktrees/ are listed",
+        "Each worktree shows its branch name",
+        "Each worktree shows its last commit info",
+        "Each worktree shows dirty or clean status",
+        "The main worktree (repo root) is also shown"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Switch me over to the CTO-500 worktree",
+      "expected_output": "Finds the CTO-500 worktree, shows its path and status, provides the path for the user.",
+      "files": [],
+      "expectations": [
+        "Searches .worktrees/ for a match containing CTO-500",
+        "Shows the full worktree path",
+        "Runs git status in the matched worktree",
+        "Shows recent commits from the worktree",
+        "Acknowledges that Claude cannot persistently cd and provides the path for the user"
+      ]
+    }
+  ]
+}
