@@ -1,0 +1,44 @@
+{
+  "skill_name": "service-test",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Run the tests for the webhooks service at /Users/nanno/Work/webconnex/platform/backend/apps/webhooks",
+      "expected_output": "Detects Go service, runs linter first (golangci-lint or go vet), runs go test, shows results in a table with status and duration",
+      "files": [],
+      "assertions": [
+        {"name": "Detects Go service type from go.mod or .go files", "check": "transcript"},
+        {"name": "Runs linter before tests (golangci-lint or go vet)", "check": "transcript"},
+        {"name": "Runs go test ./... with -v flag", "check": "transcript"},
+        {"name": "Runs go build check", "check": "transcript"},
+        {"name": "Shows results in table format with status indicators", "check": "transcript"}
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Just run the linter on the bacon frontend app at /Users/nanno/Work/webconnex/platform/frontend/apps/bacon — no tests",
+      "expected_output": "Detects Node/TypeScript app, runs only linting (ESLint and/or tsc), skips tests, shows result table",
+      "files": [],
+      "assertions": [
+        {"name": "Detects Node/TypeScript service type from package.json", "check": "transcript"},
+        {"name": "Runs ESLint or npm run lint", "check": "transcript"},
+        {"name": "Checks for tsconfig.json and runs tsc --noEmit if present", "check": "transcript"},
+        {"name": "Does NOT run test suite (user said no tests)", "check": "transcript"},
+        {"name": "Shows results in table format with status indicators", "check": "transcript"}
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Run tests on whatever services have changed in /Users/nanno/Work/webconnex/platform",
+      "expected_output": "Uses git diff to find changed services, identifies service types, runs appropriate tests for each",
+      "files": [],
+      "assertions": [
+        {"name": "Uses git diff/status to find changed files", "check": "transcript"},
+        {"name": "Extracts unique service paths from changed files", "check": "transcript"},
+        {"name": "Auto-detects service type for each changed service", "check": "transcript"},
+        {"name": "Runs appropriate test workflow per service type", "check": "transcript"},
+        {"name": "Handles case where no services have changed gracefully", "check": "transcript"}
+      ]
+    }
+  ]
+}
